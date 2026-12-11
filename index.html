@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Lumen — a showcase of modern responsive web design built with nothing but HTML, CSS and JavaScript." />
+  <meta name="theme-color" content="#0b0b14" />
+  <title>Lumen · Responsive Web Design Showcase</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%237c5cff'/><stop offset='1' stop-color='%2300d4ff'/></linearGradient></defs><circle cx='50' cy='50' r='42' fill='url(%23g)'/></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Accessibility: skip link -->
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Scroll progress bar -->
+  <div class="progress" aria-hidden="true"><span id="progressBar"></span></div>
+
+  <!-- Custom cursor glow (pointer devices only) -->
+  <div class="cursor-glow" aria-hidden="true"></div>
+
+  <!-- ===================== HEADER / NAV ===================== -->
+  <header class="header" id="header">
+    <nav class="nav container" aria-label="Primary">
+      <a href="#home" class="logo" aria-label="Lumen home">
+        <span class="logo__mark"></span>
+        <span class="logo__text">Lumen</span>
+      </a>
+
+      <ul class="nav__links" id="navLinks">
+        <li><a href="#features" class="nav__link">Features</a></li>
+        <li><a href="#layouts" class="nav__link">Layouts</a></li>
+        <li><a href="#work" class="nav__link">Work</a></li>
+        <li><a href="#pricing" class="nav__link">Pricing</a></li>
+        <li><a href="#faq" class="nav__link">FAQ</a></li>
+        <li><a href="#contact" class="nav__link">Contact</a></li>
+      </ul>
+
+      <div class="nav__actions">
+        <button class="icon-btn theme-toggle" id="themeToggle" aria-label="Toggle colour theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 1v3M12 20v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M1 12h3M20 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></g></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+        <a href="#contact" class="btn btn--primary btn--sm nav__cta">Get started</a>
+        <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ===================== HERO ===================== -->
+    <section class="hero" id="home">
+      <div class="hero__bg" aria-hidden="true">
+        <span class="blob blob--1"></span>
+        <span class="blob blob--2"></span>
+        <span class="blob blob--3"></span>
+        <div class="grid-lines"></div>
+      </div>
+
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <span class="pill reveal"><span class="pill__dot"></span> Pure HTML · CSS · JavaScript</span>
+          <h1 class="hero__title reveal">
+            Design that <span class="gradient-text">flows</span><br />
+            on every <span class="typed" id="typed">screen</span><span class="caret" aria-hidden="true"></span>
+          </h1>
+          <p class="hero__lead reveal">
+            Lumen is a living showcase of modern responsive web design — fluid type, intrinsic layouts,
+            container queries, motion and accessibility, all without a single framework.
+          </p>
+          <div class="hero__cta reveal">
+            <a href="#features" class="btn btn--primary btn--lg magnetic">
+              Explore features
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <button class="btn btn--ghost btn--lg" data-open-modal>
+              <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>
+              Watch demo
+            </button>
+          </div>
+          <ul class="hero__trust reveal" aria-label="Highlights">
+            <li><strong>0</strong> frameworks</li>
+            <li><strong>100%</strong> responsive</li>
+            <li><strong>A11y</strong> first</li>
+          </ul>
+        </div>
+
+        <div class="hero__visual reveal" aria-hidden="true">
+          <div class="device tilt">
+            <div class="device__bar"><i></i><i></i><i></i></div>
+            <div class="device__screen">
+              <div class="mock mock--header"></div>
+              <div class="mock-grid">
+                <div class="mock mock--card c1"></div>
+                <div class="mock mock--card c2"></div>
+                <div class="mock mock--card c3"></div>
+                <div class="mock mock--card c4"></div>
+              </div>
+              <div class="mock mock--line w80"></div>
+              <div class="mock mock--line w60"></div>
+            </div>
+          </div>
+          <div class="float-card float-card--a glass">
+            <span class="float-card__icon">⚡</span>
+            <div><strong>98</strong><small>Lighthouse</small></div>
+          </div>
+          <div class="float-card float-card--b glass">
+            <span class="float-card__icon">📱</span>
+            <div><strong>320px → 4K</strong><small>Breakpoints</small></div>
+          </div>
+        </div>
+      </div>
+
+      <a href="#marquee" class="scroll-hint" aria-label="Scroll down"><span></span></a>
+    </section>
+
+    <!-- ===================== MARQUEE ===================== -->
+    <section class="marquee" id="marquee" aria-label="Technologies">
+      <div class="marquee__track">
+        <ul class="marquee__list">
+          <li>Flexbox</li><li>CSS Grid</li><li>Container Queries</li><li>clamp()</li><li>Custom Properties</li>
+          <li>:has()</li><li>Scroll Snap</li><li>IntersectionObserver</li><li>aspect-ratio</li><li>backdrop-filter</li>
+        </ul>
+        <ul class="marquee__list" aria-hidden="true">
+          <li>Flexbox</li><li>CSS Grid</li><li>Container Queries</li><li>clamp()</li><li>Custom Properties</li>
+          <li>:has()</li><li>Scroll Snap</li><li>IntersectionObserver</li><li>aspect-ratio</li><li>backdrop-filter</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===================== FEATURES ===================== -->
+    <section class="section" id="features">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">Features</span>
+          <h2 class="section__title">Every modern concept, <span class="gradient-text">beautifully</span> applied</h2>
+          <p class="section__lead">A responsive grid that adapts with <code>repeat(auto-fit, minmax())</code> — no media queries required.</p>
+        </header>
+
+        <div class="features">
+          <article class="feature card reveal" style="--d: 0">
+            <div class="feature__icon" style="--c1:#7c5cff;--c2:#b18cff">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h8v8H3zM13 3h8v5h-8zM13 10h8v11h-8zM3 13h8v8H3z"/></svg>
+            </div>
+            <h3>Intrinsic Grid</h3>
+            <p>Columns that fill space automatically and reflow gracefully from phone to ultra-wide displays.</p>
+          </article>
+          <article class="feature card reveal" style="--d: 1">
+            <div class="feature__icon" style="--c1:#00d4ff;--c2:#5cf2ff">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16v2H4zM4 11h10v2H4zM4 16h16v2H4z"/></svg>
+            </div>
+            <h3>Fluid Typography</h3>
+            <p>Type scales smoothly with <code>clamp()</code> and viewport units — always legible, never awkward.</p>
+          </article>
+          <article class="feature card reveal" style="--d: 2">
+            <div class="feature__icon" style="--c1:#ff5c8a;--c2:#ff9ab6">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9A9 9 0 0 0 12 3zm0 16V5a7 7 0 0 1 0 14z"/></svg>
+            </div>
+            <h3>Theming</h3>
+            <p>Light and dark modes powered by CSS custom properties, remembered with <code>localStorage</code>.</p>
+          </article>
+          <article class="feature card reveal" style="--d: 3">
+            <div class="feature__icon" style="--c1:#ffb547;--c2:#ffd88a">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg>
+            </div>
+            <h3>Motion</h3>
+            <p>Scroll reveals, keyframes and transitions that respect <code>prefers-reduced-motion</code>.</p>
+          </article>
+          <article class="feature card reveal" style="--d: 4">
+            <div class="feature__icon" style="--c1:#2ee6a6;--c2:#8affd6">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm-1 15-5-5 1.4-1.4L11 14.2l5.6-5.6L18 10z"/></svg>
+            </div>
+            <h3>Accessible</h3>
+            <p>Semantic landmarks, ARIA states, focus rings, skip links and full keyboard support.</p>
+          </article>
+          <article class="feature card reveal" style="--d: 5">
+            <div class="feature__icon" style="--c1:#5c8aff;--c2:#9ab6ff">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16v12H4zM8 20h8v-2H8z"/></svg>
+            </div>
+            <h3>Container Queries</h3>
+            <p>Components respond to their own width, not the viewport — truly portable UI pieces.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== STATS ===================== -->
+    <section class="stats" aria-label="Statistics">
+      <div class="container stats__grid">
+        <div class="stat reveal"><span class="stat__num" data-count="1280">0</span><span class="stat__suffix">+</span><p>Lines of handcrafted CSS</p></div>
+        <div class="stat reveal"><span class="stat__num" data-count="24">0</span><p>Modern CSS concepts</p></div>
+        <div class="stat reveal"><span class="stat__num" data-count="6">0</span><p>Responsive breakpoints</p></div>
+        <div class="stat reveal"><span class="stat__num" data-count="100">0</span><span class="stat__suffix">%</span><p>Vanilla JavaScript</p></div>
+      </div>
+    </section>
+
+    <!-- ===================== LAYOUTS (Tabs + container queries) ===================== -->
+    <section class="section" id="layouts">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">Layouts</span>
+          <h2 class="section__title">Flexbox, Grid &amp; Container Queries</h2>
+          <p class="section__lead">Switch between tabs to see each layout technique in action. Resize the window and watch them adapt.</p>
+        </header>
+
+        <div class="tabs reveal">
+          <div class="tabs__list" role="tablist" aria-label="Layout techniques">
+            <button class="tabs__btn is-active" role="tab" aria-selected="true" aria-controls="panel-flex" id="tab-flex">Flexbox</button>
+            <button class="tabs__btn" role="tab" aria-selected="false" aria-controls="panel-grid" id="tab-grid" tabindex="-1">Grid Areas</button>
+            <button class="tabs__btn" role="tab" aria-selected="false" aria-controls="panel-cq" id="tab-cq" tabindex="-1">Container Query</button>
+            <span class="tabs__indicator" aria-hidden="true"></span>
+          </div>
+
+          <!-- Flexbox panel -->
+          <div class="tabs__panel is-active" role="tabpanel" id="panel-flex" aria-labelledby="tab-flex">
+            <div class="flex-demo">
+              <div class="flex-demo__item">flex: 1</div>
+              <div class="flex-demo__item flex-demo__item--grow">flex: 2</div>
+              <div class="flex-demo__item">flex: 1</div>
+            </div>
+            <p class="panel-note">Items wrap with <code>flex-wrap</code> and share space proportionally with <code>flex-grow</code>.</p>
+          </div>
+
+          <!-- Grid template areas panel -->
+          <div class="tabs__panel" role="tabpanel" id="panel-grid" aria-labelledby="tab-grid" hidden>
+            <div class="grid-demo">
+              <div class="ga ga--header">header</div>
+              <div class="ga ga--sidebar">sidebar</div>
+              <div class="ga ga--main">main</div>
+              <div class="ga ga--aside">aside</div>
+              <div class="ga ga--footer">footer</div>
+            </div>
+            <p class="panel-note"><code>grid-template-areas</code> is redefined at each breakpoint — from stacked to the holy-grail layout.</p>
+          </div>
+
+          <!-- Container query panel -->
+          <div class="tabs__panel" role="tabpanel" id="panel-cq" aria-labelledby="tab-cq" hidden>
+            <div class="cq-demo">
+              <div class="cq-wrap cq-wrap--narrow">
+                <article class="cq-card">
+                  <div class="cq-card__img"></div>
+                  <div class="cq-card__body"><h4>Narrow container</h4><p>Stacks vertically.</p></div>
+                </article>
+              </div>
+              <div class="cq-wrap cq-wrap--wide">
+                <article class="cq-card">
+                  <div class="cq-card__img"></div>
+                  <div class="cq-card__body"><h4>Wide container</h4><p>Same component, now horizontal — thanks to <code>@container</code>.</p></div>
+                </article>
+              </div>
+            </div>
+            <label class="cq-slider">
+              <span>Drag to resize the container</span>
+              <input type="range" min="200" max="700" value="420" id="cqRange" />
+            </label>
+            <div class="cq-wrap cq-wrap--live" id="cqLive">
+              <article class="cq-card">
+                <div class="cq-card__img"></div>
+                <div class="cq-card__body"><h4>Live container</h4><p>Resize me with the slider above.</p></div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== WORK / GALLERY (filter) ===================== -->
+    <section class="section section--alt" id="work">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">Portfolio</span>
+          <h2 class="section__title">Selected work</h2>
+          <p class="section__lead">A filterable, masonry-style gallery built with CSS columns and <code>aspect-ratio</code>.</p>
+        </header>
+
+        <div class="filters reveal" role="group" aria-label="Filter projects">
+          <button class="chip is-active" data-filter="all">All</button>
+          <button class="chip" data-filter="web">Web</button>
+          <button class="chip" data-filter="mobile">Mobile</button>
+          <button class="chip" data-filter="brand">Branding</button>
+        </div>
+
+        <div class="gallery">
+          <figure class="shot reveal" data-cat="web" style="--g: linear-gradient(135deg,#7c5cff,#00d4ff); --r: 4/5">
+            <div class="shot__art"><span>◐</span></div>
+            <figcaption><strong>Nebula Dashboard</strong><small>Web</small></figcaption>
+          </figure>
+          <figure class="shot reveal" data-cat="mobile" style="--g: linear-gradient(135deg,#ff5c8a,#ffb547); --r: 1/1">
+            <div class="shot__art"><span>◆</span></div>
+            <figcaption><strong>Pulse Fitness</strong><small>Mobile</small></figcaption>
+          </figure>
+          <figure class="shot reveal" data-cat="brand" style="--g: linear-gradient(135deg,#2ee6a6,#00a3ff); --r: 3/4">
+            <div class="shot__art"><span>✦</span></div>
+            <figcaption><strong>Verdant Identity</strong><small>Branding</small></figcaption>
+          </figure>
+          <figure class="shot reveal" data-cat="web" style="--g: linear-gradient(135deg,#ffb547,#ff5c8a); --r: 16/10">
+            <div class="shot__art"><span>▲</span></div>
+            <figcaption><strong>Solace Commerce</strong><small>Web</small></figcaption>
+          </figure>
+          <figure class="shot reveal" data-cat="brand" style="--g: linear-gradient(135deg,#5c8aff,#b18cff); --r: 1/1">
+            <div class="shot__art"><span>●</span></div>
+            <figcaption><strong>Orbit Labs</strong><small>Branding</small></figcaption>
+          </figure>
+          <figure class="shot reveal" data-cat="mobile" style="--g: linear-gradient(135deg,#00d4ff,#2ee6a6); --r: 4/5">
+            <div class="shot__art"><span>✺</span></div>
+            <figcaption><strong>Tidal Wallet</strong><small>Mobile</small></figcaption>
+          </figure>
+          <figure class="shot reveal" data-cat="web" style="--g: linear-gradient(135deg,#b18cff,#ff5c8a); --r: 3/4">
+            <div class="shot__art"><span>❖</span></div>
+            <figcaption><strong>Aria Docs</strong><small>Web</small></figcaption>
+          </figure>
+          <figure class="shot reveal" data-cat="brand" style="--g: linear-gradient(135deg,#ffd88a,#2ee6a6); --r: 16/10">
+            <div class="shot__art"><span>✿</span></div>
+            <figcaption><strong>Bloom Studio</strong><small>Branding</small></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TESTIMONIALS (scroll snap carousel) ===================== -->
+    <section class="section" id="testimonials">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">Testimonials</span>
+          <h2 class="section__title">Loved by designers &amp; developers</h2>
+          <p class="section__lead">A swipeable carousel using native <code>scroll-snap</code> — touch, trackpad or buttons.</p>
+        </header>
+
+        <div class="carousel reveal">
+          <button class="carousel__btn carousel__btn--prev" aria-label="Previous testimonial">‹</button>
+          <ul class="carousel__track" id="carouselTrack" tabindex="0" aria-label="Testimonials">
+            <li class="quote card">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <blockquote>"The cleanest example of intrinsic layout I've seen. It just works at every size."</blockquote>
+              <div class="quote__author"><span class="avatar" style="--a:#7c5cff">AM</span><div><strong>Ava Morgan</strong><small>Product Designer</small></div></div>
+            </li>
+            <li class="quote card">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <blockquote>"Container queries finally clicked for me after playing with the live slider demo."</blockquote>
+              <div class="quote__author"><span class="avatar" style="--a:#00d4ff">RK</span><div><strong>Rahul Kapoor</strong><small>Frontend Engineer</small></div></div>
+            </li>
+            <li class="quote card">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <blockquote>"Dark mode, motion and accessibility handled with care. A great learning resource."</blockquote>
+              <div class="quote__author"><span class="avatar" style="--a:#ff5c8a">LS</span><div><strong>Lena Schmidt</strong><small>UX Lead</small></div></div>
+            </li>
+            <li class="quote card">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <blockquote>"No frameworks, no build step — and it still feels like a premium product."</blockquote>
+              <div class="quote__author"><span class="avatar" style="--a:#2ee6a6">JO</span><div><strong>James Okafor</strong><small>Indie Hacker</small></div></div>
+            </li>
+            <li class="quote card">
+              <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+              <blockquote>"I send this to every junior dev who asks how responsive design really works."</blockquote>
+              <div class="quote__author"><span class="avatar" style="--a:#ffb547">MT</span><div><strong>Mei Tanaka</strong><small>Tech Mentor</small></div></div>
+            </li>
+          </ul>
+          <button class="carousel__btn carousel__btn--next" aria-label="Next testimonial">›</button>
+          <div class="carousel__dots" id="carouselDots" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PRICING ===================== -->
+    <section class="section section--alt" id="pricing">
+      <div class="container">
+        <header class="section__head reveal">
+          <span class="eyebrow">Pricing</span>
+          <h2 class="section__title">Simple, transparent plans</h2>
+          <div class="billing reveal">
+            <span>Monthly</span>
+            <label class="switch">
+              <input type="checkbox" id="billingToggle" aria-label="Toggle yearly billing" />
+              <span class="switch__slider"></span>
+            </label>
+            <span>Yearly <em class="save">Save 20%</em></span>
+          </div>
+        </header>
+
+        <div class="pricing">
+          <article class="plan card reveal">
+            <h3>Starter</h3>
+            <p class="plan__desc">For personal projects</p>
+            <p class="plan__price"><span class="cur">$</span><span class="amt" data-monthly="0" data-yearly="0">0</span><span class="per">/mo</span></p>
+            <ul class="plan__list">
+              <li>1 project</li><li>Responsive templates</li><li>Community support</li>
+            </ul>
+            <a href="#contact" class="btn btn--ghost btn--block">Start free</a>
+          </article>
+          <article class="plan plan--featured card reveal">
+            <span class="plan__badge">Most popular</span>
+            <h3>Pro</h3>
+            <p class="plan__desc">For freelancers &amp; creators</p>
+            <p class="plan__price"><span class="cur">$</span><span class="amt" data-monthly="19" data-yearly="15">19</span><span class="per">/mo</span></p>
+            <ul class="plan__list">
+              <li>Unlimited projects</li><li>Advanced components</li><li>Theme builder</li><li>Priority support</li>
+            </ul>
+            <a href="#contact" class="btn btn--primary btn--block">Go Pro</a>
+          </article>
+          <article class="plan card reveal">
+            <h3>Team</h3>
+            <p class="plan__desc">For growing studios</p>
+            <p class="plan__price"><span class="cur">$</span><span class="amt" data-monthly="49" data-yearly="39">49</span><span class="per">/mo</span></p>
+            <ul class="plan__list">
+              <li>Everything in Pro</li><li>5 team seats</li><li>Shared design tokens</li><li>Dedicated manager</li>
+            </ul>
+            <a href="#contact" class="btn btn--ghost btn--block">Contact sales</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== FAQ (details/summary accordion) ===================== -->
+    <section class="section" id="faq">
+      <div class="container container--narrow">
+        <header class="section__head reveal">
+          <span class="eyebrow">FAQ</span>
+          <h2 class="section__title">Questions, answered</h2>
+        </header>
+
+        <div class="accordion">
+          <details class="acc reveal" open>
+            <summary>What is responsive web design?</summary>
+            <div class="acc__body"><p>It's an approach where layouts, images and typography adapt to the viewing environment — screen size, orientation, input type and user preferences — using fluid grids, flexible media and media/container queries.</p></div>
+          </details>
+          <details class="acc reveal">
+            <summary>Why use container queries instead of media queries?</summary>
+            <div class="acc__body"><p>Media queries respond to the viewport. Container queries respond to the size of a component's parent, so the same card can look right in a sidebar or a full-width hero.</p></div>
+          </details>
+          <details class="acc reveal">
+            <summary>How does the dark mode work?</summary>
+            <div class="acc__body"><p>Colours are CSS custom properties. Toggling sets a <code>data-theme</code> attribute on <code>&lt;html&gt;</code>; the choice is saved in <code>localStorage</code> and defaults to your OS preference.</p></div>
+          </details>
+          <details class="acc reveal">
+            <summary>Is it accessible?</summary>
+            <div class="acc__body"><p>Yes — semantic HTML, keyboard-navigable tabs and carousel, visible focus states, ARIA attributes, a skip link and reduced-motion support are all included.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== CONTACT (form validation) ===================== -->
+    <section class="section section--alt" id="contact">
+      <div class="container contact">
+        <div class="contact__info reveal">
+          <span class="eyebrow">Contact</span>
+          <h2 class="section__title">Let's build something <span class="gradient-text">brilliant</span></h2>
+          <p class="section__lead">Drop a message — the form uses native constraint validation enhanced with JavaScript.</p>
+          <ul class="contact__list">
+            <li><span>✉</span> hello@lumen.design</li>
+            <li><span>☏</span> +1 (555) 012-3456</li>
+            <li><span>⌖</span> Anywhere on the internet</li>
+          </ul>
+        </div>
+
+        <form class="form card reveal" id="contactForm" novalidate>
+          <div class="form__row">
+            <div class="field">
+              <input type="text" id="name" name="name" placeholder=" " required minlength="2" autocomplete="name" />
+              <label for="name">Your name</label>
+              <small class="field__error" aria-live="polite"></small>
+            </div>
+            <div class="field">
+              <input type="email" id="email" name="email" placeholder=" " required autocomplete="email" />
+              <label for="email">Email address</label>
+              <small class="field__error" aria-live="polite"></small>
+            </div>
+          </div>
+          <div class="field">
+            <select id="topic" name="topic" required>
+              <option value="" disabled selected hidden></option>
+              <option>New website</option>
+              <option>Redesign</option>
+              <option>Consulting</option>
+            </select>
+            <label for="topic">Topic</label>
+            <small class="field__error" aria-live="polite"></small>
+          </div>
+          <div class="field">
+            <textarea id="message" name="message" rows="5" placeholder=" " required minlength="10"></textarea>
+            <label for="message">Your message</label>
+            <small class="field__error" aria-live="polite"></small>
+          </div>
+          <button type="submit" class="btn btn--primary btn--block btn--lg">
+            <span class="btn__label">Send message</span>
+            <span class="spinner" aria-hidden="true"></span>
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div class="footer__brand">
+        <a href="#home" class="logo"><span class="logo__mark"></span><span class="logo__text">Lumen</span></a>
+        <p>A responsive web design showcase crafted with HTML, CSS &amp; JavaScript.</p>
+      </div>
+      <nav aria-label="Footer">
+        <h4>Explore</h4>
+        <ul><li><a href="#features">Features</a></li><li><a href="#layouts">Layouts</a></li><li><a href="#work">Work</a></li></ul>
+      </nav>
+      <nav aria-label="Resources">
+        <h4>Resources</h4>
+        <ul><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li><li><a href="#contact">Contact</a></li></ul>
+      </nav>
+      <div>
+        <h4>Newsletter</h4>
+        <form class="newsletter" id="newsletter">
+          <input type="email" placeholder="you@example.com" aria-label="Email for newsletter" required />
+          <button class="btn btn--primary btn--sm" type="submit">Join</button>
+        </form>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <p>© <span id="year"></span> Lumen. Made with ♥ and zero frameworks.</p>
+    </div>
+  </footer>
+
+  <!-- Back to top -->
+  <button class="to-top" id="toTop" aria-label="Back to top">↑</button>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Modal (native dialog) -->
+  <dialog class="modal" id="demoModal" aria-labelledby="modalTitle">
+    <div class="modal__inner">
+      <button class="modal__close" data-close-modal aria-label="Close">✕</button>
+      <h3 id="modalTitle">Resize this window ✨</h3>
+      <p>The best demo is your browser. Drag its edge, rotate your phone, or flip the theme — every section of Lumen reshapes itself fluidly.</p>
+      <div class="breakpoints">
+        <span>📱 &lt; 600px</span><span>📲 600–900px</span><span>💻 900–1200px</span><span>🖥 &gt; 1200px</span>
+      </div>
+      <p class="modal__now">Your viewport right now: <strong id="vpSize"></strong></p>
+    </div>
+  </dialog>
+
+  <script src="js/main.js" defer></script>
+</body>
+</html>
