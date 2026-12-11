@@ -2,6 +2,8 @@
 
 A polished, fully responsive single-page site built with **only HTML, CSS and vanilla JavaScript**. No frameworks, no build step. Open `index.html` and it runs.
 
+**🔗 Live demo: [satyav8.github.io/Responsive-Web-Design](https://satyav8.github.io/Responsive-Web-Design/)**
+
 ## Run it
 
 Open `index.html` in a browser, or serve the folder:
